@@ -1,0 +1,46 @@
+{
+  "common": {
+    "loading": "加载中...",
+    "error": "错误",
+    "retry": "重试"
+  },
+  "nav": {
+    "home": "首页",
+    "about": "关于",
+    "projects": "项目",
+    "contact": "联系"
+  },
+  "gestures": {
+    "pinch": "捏合以收缩",
+    "spread": "张开以展开",
+    "peace": "比耶切换首页（合并手指两次切换语言）",
+    "thumbsUp": "竖起大拇指切换关于",
+    "okSign": "OK手势切换项目",
+    "pointingUp": "指向上方切换联系",
+    "swipeLeft": "向左扇动切换上一页",
+    "swipeRight": "向右扇动切换下一页",
+    "noHand": "请展示您的手来互动"
+  },
+  "home": {
+    "title": "欢迎回来士兵",
+    "subtitle": "全息指挥系统"
+  },
+  "about": {
+    "title": "关于我",
+    "description": "开发者与创作者"
+  },
+  "projects": {
+    "title": "项目",
+    "description": "我的作品"
+  },
+  "contact": {
+    "title": "联系方式",
+    "description": "与我联系"
+  },
+  "camera": {
+    "enable": "启用摄像头",
+    "disable": "禁用摄像头",
+    "notSupported": "不支持摄像头",
+    "permissionDenied": "摄像头权限被拒绝"
+  }
+}

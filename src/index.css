@@ -1,68 +1,236 @@
+/* Import distinctive tech fonts from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+@import "tailwindcss";
+
+/* Tailwind v4 CSS-based configuration */
+@theme {
+  /* Golden/Black Pornhub-inspired color palette */
+  --color-gold-50: #fffbeb;
+  --color-gold-100: #fef3c7;
+  --color-gold-200: #fde68a;
+  --color-gold-300: #fcd34d;
+  --color-gold-400: #fbbf24;
+  --color-gold-500: #f59e0b;
+  --color-gold-600: #d97706;
+  --color-gold-700: #b45309;
+  --color-gold-800: #92400e;
+  --color-gold-900: #78350f;
+  --color-gold-950: #451a03;
+
+  /* Accent colors for particles */
+  --color-amber-glow: #ff8c00;
+  --color-hot-white: #fffef0;
+  --color-core-gold: #ffd700;
+
+  /* Dark theme colors */
+  --color-dark-900: #0a0a0a;
+  --color-dark-800: #171717;
+  --color-dark-700: #262626;
+  --color-dark-600: #404040;
+  --color-dark-500: #525252;
+
+  /* Semantic colors */
+  --color-primary: var(--color-gold-500);
+  --color-primary-dark: var(--color-gold-600);
+  --color-primary-light: var(--color-gold-400);
+  --color-background: var(--color-dark-900);
+  --color-surface: var(--color-dark-800);
+  --color-text: var(--color-gold-100);
+  --color-text-muted: var(--color-gold-300);
+
+  /* Particle system colors (exported as CSS variables for Three.js) */
+  --particle-core: #ffd700;
+  --particle-mid: #ff8c00;
+  --particle-outer: #b45309;
+  --particle-glow: #fffef0;
+
+  /* Animations */
+  --animate-spin-slow: spin 8s linear infinite;
+  --animate-spin-reverse: spin-reverse 12s linear infinite;
+  --animate-ping-slow: ping 3s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-flicker: flicker 2s infinite;
+  --animate-scanline: scanline 8s linear infinite;
+  --animate-glitch: glitch 1s linear infinite;
+
+  @keyframes spin-reverse {
+    from {
+      transform: rotate(360deg);
+    }
+    to {
+      transform: rotate(0deg);
+    }
+  }
+
+  @keyframes flicker {
+    0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100% {
+      opacity: 0.99;
+    }
+    20%, 21.999%, 63%, 63.999%, 65%, 69.999% {
+      opacity: 0.4;
+    }
+  }
+
+  @keyframes scanline {
+    0% {
+      transform: translateY(-100%);
+    }
+    100% {
+      transform: translateY(100%);
+    }
+  }
+
+  @keyframes glitch {
+    2%, 64% {
+      transform: translate(2px,0) skew(0deg);
+    }
+    4%, 60% {
+      transform: translate(-2px,0) skew(0deg);
+    }
+    62% {
+      transform: translate(0,0) skew(5deg); 
+    }
+  }
+}
+
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* Export particle colors for JavaScript access */
+  --particle-core-color: #ffd700;
+  --particle-mid-color: #ff8c00;
+  --particle-outer-color: #b45309;
+  --particle-glow-color: #fffef0;
+  --particle-chaos-color: #ff4500;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
-
-body {
+* {
   margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--color-dark-900);
+  color: var(--color-gold-100);
+  font-family: 'Rajdhani', 'Exo 2', system-ui, sans-serif;
   font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  letter-spacing: 0.02em;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+/* Tech display font for headings - COD style bold/heavy */
+.font-tech {
+  font-family: 'Orbitron', 'Exo 2', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+/* COD22 style - ultra heavy, compressed, italic */
+.font-cod22 {
+  font-family: 'Exo 2', 'Rajdhani', sans-serif;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  transform: scaleY(1.15) scaleX(0.92);
+  transform-origin: center;
+}
+
+/* Monospace tech font - COD style compact */
+.font-tech-mono {
+  font-family: 'Share Tech Mono', 'Consolas', monospace;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+
+/* Secondary tech font - COD style tactical */
+.font-tech-secondary {
+  font-family: 'Rajdhani', 'Exo 2', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* Futuristic text glow effect */
+.text-glow {
+  text-shadow:
+    0 0 5px currentColor,
+    0 0 10px currentColor,
+    0 0 20px currentColor,
+    0 0 40px currentColor;
+}
+
+.text-glow-subtle {
+  text-shadow:
+    0 0 2px currentColor,
+    0 0 8px currentColor;
+}
+
+/* Cyber text effect */
+.text-cyber {
+  background: linear-gradient(
+    135deg,
+    var(--color-gold-300) 0%,
+    var(--color-gold-500) 50%,
+    var(--color-gold-300) 100%
+  );
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-shift 3s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
   }
-  a:hover {
-    color: #747bff;
+  50% {
+    background-position: 100% 50%;
   }
-  button {
-    background-color: #f9f9f9;
-  }
+}
+
+/* Hide scrollbars but allow scrolling */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom selection color */
+::selection {
+  background-color: var(--color-gold-500);
+  color: var(--color-dark-900);
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--color-gold-500);
+  outline-offset: 2px;
+}
+
+/* HUD Utilities */
+.hud-border {
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.1);
+}
+
+.hud-text {
+  text-shadow: 0 0 5px rgba(245, 158, 11, 0.5);
+}
+
+.hud-bg {
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.05) 0%, rgba(10, 10, 10, 0.8) 100%);
+  backdrop-filter: blur(4px);
+}
+
+.scanline-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0),
+    rgba(255,255,255,0) 50%,
+    rgba(0,0,0,0.2) 50%,
+    rgba(0,0,0,0.2)
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
 }

@@ -1,0 +1,46 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "retry": "Retry"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "projects": "Projects",
+    "contact": "Contact"
+  },
+  "gestures": {
+    "pinch": "Pinch to condense",
+    "spread": "Spread to expand",
+    "peace": "Peace sign for Home (merge fingers twice to switch language)",
+    "thumbsUp": "Thumbs up for About",
+    "okSign": "OK sign for Projects",
+    "pointingUp": "Point up for Contact",
+    "swipeLeft": "Swipe left for previous page",
+    "swipeRight": "Swipe right for next page",
+    "noHand": "Show your hand to interact"
+  },
+  "home": {
+    "title": "WELCOME SOLDIER",
+    "subtitle": "HOLOGRAPHIC COMMAND"
+  },
+  "about": {
+    "title": "About Me",
+    "description": "Developer & Creator"
+  },
+  "projects": {
+    "title": "Projects",
+    "description": "My Work"
+  },
+  "contact": {
+    "title": "Contact",
+    "description": "Get in Touch"
+  },
+  "camera": {
+    "enable": "Enable Camera",
+    "disable": "Disable Camera",
+    "notSupported": "Camera not supported",
+    "permissionDenied": "Camera permission denied"
+  }
+}

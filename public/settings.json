@@ -1,0 +1,53 @@
+{
+  "app": {
+    "name": "Holographic Core",
+    "version": "1.0.0",
+    "defaultLocale": "en"
+  },
+  "particles": {
+    "count": 500,
+    "shells": 5,
+    "baseRadius": 2.0,
+    "shellSpacing": 0.8,
+    "rotationSpeedBase": 0.3,
+    "rotationSpeedDecay": 0.7,
+    "colors": {
+      "core": "#ffd700",
+      "mid": "#ffd700",
+      "outer": "#ffd700",
+      "glow": "#ffd700",
+      "chaos": "#ffd700"
+    },
+    "bloom": {
+      "intensity": 0,
+      "luminanceThreshold": 0,
+      "luminanceSmoothing": 0
+    }
+  },
+  "gestures": {
+    "pinchThreshold": 60,
+    "spreadThreshold": 120,
+    "chaosThreshold": 180,
+    "smoothingFactor": 0.15,
+    "detectionConfidence": 0.7
+  },
+  "camera": {
+    "width": 320,
+    "height": 240,
+    "facingMode": "user",
+    "frameRate": 30
+  },
+  "physics": {
+    "condensedScale": 0.15,
+    "expandedScale": 2.5,
+    "chaosIntensity": 0.8,
+    "transitionSpeed": 0.08,
+    "brownianMotionScale": 0.3
+  },
+  "pages": [
+    { "id": "home", "gesture": "peace" },
+    { "id": "about", "gesture": "thumbs_up" },
+    { "id": "projects", "gesture": "ok_sign" },
+    { "id": "contact", "gesture": "pointing_up" }
+  ]
+}
